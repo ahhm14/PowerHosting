@@ -1,0 +1,30 @@
+! =============================================================
+! Feeder F03 — Line Segments (12-bus radial, 12.47 kV)
+!
+! Naming convention: f03_line_NN connects the bus just upstream
+! to f03_bus_NN (e.g., f03_line_12 connects f03_bus_11 → f03_bus_12)
+!
+! Parameters (all in per-mile):
+!   Trunk  (lines 01–04): R1=0.30 Ω/mi, X1=0.35 Ω/mi, 400 A
+!   Mid    (lines 05–08): R1=0.35 Ω/mi, X1=0.40 Ω/mi, 300 A
+!   Tail   (lines 09–12): R1=0.45 Ω/mi, X1=0.50 Ω/mi, 200 A
+! Zero-sequence: R0 ≈ 3×R1, X0 ≈ 3×X1
+! =============================================================
+
+! --- Trunk segment (f03_src → f03_bus_04) ---
+New Line.f03_line_01 Bus1=f03_src    Bus2=f03_bus_01 Phases=3 R1=0.30 X1=0.35 R0=0.90 X0=1.05 Length=0.50 units=mi normamps=400 emergamps=600
+New Line.f03_line_02 Bus1=f03_bus_01 Bus2=f03_bus_02 Phases=3 R1=0.30 X1=0.35 R0=0.90 X0=1.05 Length=0.50 units=mi normamps=400 emergamps=600
+New Line.f03_line_03 Bus1=f03_bus_02 Bus2=f03_bus_03 Phases=3 R1=0.30 X1=0.35 R0=0.90 X0=1.05 Length=0.75 units=mi normamps=400 emergamps=600
+New Line.f03_line_04 Bus1=f03_bus_03 Bus2=f03_bus_04 Phases=3 R1=0.30 X1=0.35 R0=0.90 X0=1.05 Length=0.75 units=mi normamps=400 emergamps=600
+
+! --- Mid-feeder segment (f03_bus_04 → f03_bus_08) ---
+New Line.f03_line_05 Bus1=f03_bus_04 Bus2=f03_bus_05 Phases=3 R1=0.35 X1=0.40 R0=1.05 X0=1.20 Length=0.50 units=mi normamps=300 emergamps=450
+New Line.f03_line_06 Bus1=f03_bus_05 Bus2=f03_bus_06 Phases=3 R1=0.35 X1=0.40 R0=1.05 X0=1.20 Length=0.50 units=mi normamps=300 emergamps=450
+New Line.f03_line_07 Bus1=f03_bus_06 Bus2=f03_bus_07 Phases=3 R1=0.35 X1=0.40 R0=1.05 X0=1.20 Length=0.75 units=mi normamps=300 emergamps=450
+New Line.f03_line_08 Bus1=f03_bus_07 Bus2=f03_bus_08 Phases=3 R1=0.35 X1=0.40 R0=1.05 X0=1.20 Length=0.75 units=mi normamps=300 emergamps=450
+
+! --- Tail segment (f03_bus_08 → f03_bus_12) ---
+New Line.f03_line_09 Bus1=f03_bus_08 Bus2=f03_bus_09 Phases=3 R1=0.45 X1=0.50 R0=1.35 X0=1.50 Length=0.50 units=mi normamps=200 emergamps=300
+New Line.f03_line_10 Bus1=f03_bus_09 Bus2=f03_bus_10 Phases=3 R1=0.45 X1=0.50 R0=1.35 X0=1.50 Length=0.50 units=mi normamps=200 emergamps=300
+New Line.f03_line_11 Bus1=f03_bus_10 Bus2=f03_bus_11 Phases=3 R1=0.45 X1=0.50 R0=1.35 X0=1.50 Length=0.75 units=mi normamps=200 emergamps=300
+New Line.f03_line_12 Bus1=f03_bus_11 Bus2=f03_bus_12 Phases=3 R1=0.45 X1=0.50 R0=1.35 X0=1.50 Length=0.75 units=mi normamps=200 emergamps=300

@@ -1,0 +1,21 @@
+! =============================================================
+! Sisyphean Power & Light — Feeder F03 Synthetic Model
+! 12-bus radial distribution feeder at 12.47 kV (60 Hz)
+! Compatible with opendssdirect.py (all platforms)
+! =============================================================
+
+Clear
+
+! Voltage source at the feeder head (substation equivalent)
+! MVAsc3/MVAsc1 set short-circuit capacity to make source "stiff"
+New Circuit.SPL_F03 Bus1=f03_src BasekV=12.47 pu=1.00 MVAsc3=500 MVAsc1=300 Angle=0 Frequency=60
+
+! Sub-models
+Redirect transformers.dss
+Redirect lines.dss
+Redirect loads.dss
+
+! Set voltage base and solve initial power flow
+Set VoltageBases=[12.47]
+CalcVoltageBases
+Solve

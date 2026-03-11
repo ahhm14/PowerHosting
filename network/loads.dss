@@ -1,0 +1,25 @@
+! =============================================================
+! Feeder F03 — Load Allocations (residential/commercial mix)
+! Total feeder load: ~4.1 MW at 0.95 power factor
+!
+! model=1 = constant power load (standard for hosting capacity studies)
+! kV=12.47 = line-to-line voltage (OpenDSS divides by sqrt(3) for each phase)
+! =============================================================
+
+! --- Near substation (higher density / commercial) ---
+New Load.f03_load_01 Bus1=f03_bus_01 Phases=3 kV=12.47 kW=500 PF=0.95 model=1
+New Load.f03_load_02 Bus1=f03_bus_02 Phases=3 kV=12.47 kW=480 PF=0.95 model=1
+New Load.f03_load_03 Bus1=f03_bus_03 Phases=3 kV=12.47 kW=450 PF=0.95 model=1
+New Load.f03_load_04 Bus1=f03_bus_04 Phases=3 kV=12.47 kW=420 PF=0.95 model=1
+
+! --- Mid-feeder (mixed residential) ---
+New Load.f03_load_05 Bus1=f03_bus_05 Phases=3 kV=12.47 kW=380 PF=0.95 model=1
+New Load.f03_load_06 Bus1=f03_bus_06 Phases=3 kV=12.47 kW=350 PF=0.95 model=1
+New Load.f03_load_07 Bus1=f03_bus_07 Phases=3 kV=12.47 kW=330 PF=0.95 model=1
+New Load.f03_load_08 Bus1=f03_bus_08 Phases=3 kV=12.47 kW=300 PF=0.95 model=1
+
+! --- End of feeder (lower density residential) ---
+New Load.f03_load_09 Bus1=f03_bus_09 Phases=3 kV=12.47 kW=280 PF=0.95 model=1
+New Load.f03_load_10 Bus1=f03_bus_10 Phases=3 kV=12.47 kW=250 PF=0.95 model=1
+New Load.f03_load_11 Bus1=f03_bus_11 Phases=3 kV=12.47 kW=220 PF=0.95 model=1
+New Load.f03_load_12 Bus1=f03_bus_12 Phases=3 kV=12.47 kW=190 PF=0.95 model=1

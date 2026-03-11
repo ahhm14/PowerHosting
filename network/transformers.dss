@@ -1,0 +1,9 @@
+! =============================================================
+! Feeder F03 — Transformers
+! The circuit source is defined directly at 12.47 kV in master.dss,
+! so no step-down transformer is required here.
+! This file is a placeholder for substation or service transformers.
+! =============================================================
+
+! Example: add distribution transformers here if modelling secondary
+! New Transformer.sub_xfmr ...
